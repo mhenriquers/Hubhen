@@ -20,8 +20,9 @@ Hub pessoal de sites e projetos, em C#.
 - [x] Visual (CSS escuro, minimalista, responsivo)
 - [x] Build sem erros/avisos
 - [x] Commit inicial do código
-- [ ] Enviar o repositório para o GitHub
-- [ ] Criar conta na Azure
+- [x] Enviar o repositório para o GitHub
+- [x] Banco SQLite em pasta persistente na Azure (`%HOME%/data`)
+- [ ] Criar conta na Azure (decidido: Azure, não Vercel — Vercel não roda C# nem guarda o SQLite)
 - [ ] Publicar no Azure App Service (plano gratuito) com deploy automático via GitHub
 - [ ] Criar seu usuário admin no site publicado
 - [ ] Testar o site publicado (login, cadastro, ordem, ocultar)

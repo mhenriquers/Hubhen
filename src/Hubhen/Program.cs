@@ -6,7 +6,11 @@ using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
-var dbPath = Path.Combine(builder.Environment.ContentRootPath, "App_Data", "hubhen.db");
+// No Azure App Service, a pasta do site é substituída a cada deploy; %HOME%/data persiste.
+var dataDir = Environment.GetEnvironmentVariable("WEBSITE_SITE_NAME") is not null
+    ? Path.Combine(Environment.GetEnvironmentVariable("HOME")!, "data")
+    : Path.Combine(builder.Environment.ContentRootPath, "App_Data");
+var dbPath = Path.Combine(dataDir, "hubhen.db");
 Directory.CreateDirectory(Path.GetDirectoryName(dbPath)!);
 builder.Services.AddDbContext<AppDbContext>(o =>
     o.UseSqlite(builder.Configuration.GetConnectionString("Default") ?? $"Data Source={dbPath}"));
