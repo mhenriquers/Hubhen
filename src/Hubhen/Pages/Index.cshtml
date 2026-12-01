@@ -1,0 +1,23 @@
+@page
+@model IndexModel
+
+@if (Model.Projects.Count == 0)
+{
+    <p class="empty">Nenhum projeto por aqui ainda.</p>
+}
+else
+{
+    <section class="grid">
+        @foreach (var p in Model.Projects)
+        {
+            <a class="card" href="@p.Url" target="_blank" rel="noopener noreferrer">
+                <h2>@p.Title</h2>
+                @if (!string.IsNullOrWhiteSpace(p.Description))
+                {
+                    <p>@p.Description</p>
+                }
+                <span class="card-host">@(Uri.TryCreate(p.Url, UriKind.Absolute, out var u) ? u.Host : p.Url) ↗</span>
+            </a>
+        }
+    </section>
+}

@@ -1,0 +1,30 @@
+@page "{id:int?}"
+@model Hubhen.Pages.Admin.EditModel
+@{ ViewData["Title"] = Model.IsNew ? "Novo projeto" : "Editar projeto"; }
+
+<div class="panel">
+    <h1>@ViewData["Title"]</h1>
+
+    <form method="post">
+        <label asp-for="Project.Title"></label>
+        <input asp-for="Project.Title" maxlength="80" autofocus />
+        <span asp-validation-for="Project.Title" class="error"></span>
+
+        <label asp-for="Project.Description"></label>
+        <textarea asp-for="Project.Description" maxlength="200" rows="3"></textarea>
+        <span asp-validation-for="Project.Description" class="error"></span>
+
+        <label asp-for="Project.Url"></label>
+        <input asp-for="Project.Url" type="url" placeholder="https://..." />
+        <span asp-validation-for="Project.Url" class="error"></span>
+
+        <label class="check">
+            <input asp-for="Project.IsVisible" /> Visível no site
+        </label>
+
+        <div class="form-actions">
+            <button type="submit" class="btn">Salvar</button>
+            <a asp-page="Index">Cancelar</a>
+        </div>
+    </form>
+</div>

@@ -1,0 +1,29 @@
+@page
+@model Hubhen.Pages.Admin.LoginModel
+@{ ViewData["Title"] = "Entrar"; }
+
+<div class="panel narrow">
+    <h1>Entrar</h1>
+
+    @if (Model.NoAdminConfigured)
+    {
+        <p class="notice">
+            Nenhum admin cadastrado. No terminal, dentro de <code>src/Hubhen</code>, rode:<br />
+            <code>dotnet run -- set-admin &lt;usuario&gt; &lt;senha&gt;</code>
+        </p>
+    }
+
+    <form method="post">
+        <div asp-validation-summary="ModelOnly" class="error"></div>
+
+        <label asp-for="Username">Usuário</label>
+        <input asp-for="Username" autocomplete="username" autofocus />
+        <span asp-validation-for="Username" class="error"></span>
+
+        <label asp-for="Password">Senha</label>
+        <input asp-for="Password" autocomplete="current-password" />
+        <span asp-validation-for="Password" class="error"></span>
+
+        <button type="submit" class="btn">Entrar</button>
+    </form>
+</div>

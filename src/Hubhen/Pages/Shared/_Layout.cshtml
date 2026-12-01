@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@(ViewData["Title"] is string t ? $"{t} · Hubhen" : "Hubhen")</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header class="site-header">
+        <div class="wrap">
+            <a class="brand" asp-page="/Index">Hubhen</a>
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <nav class="admin-nav">
+                    <a asp-page="/Admin/Index">Painel</a>
+                    <form method="post" asp-page="/Admin/Logout">
+                        <button type="submit" class="link-button">Sair</button>
+                    </form>
+                </nav>
+            }
+        </div>
+    </header>
+
+    <main class="wrap">
+        @RenderBody()
+    </main>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,54 @@
+@page
+@model Hubhen.Pages.Admin.IndexModel
+@{ ViewData["Title"] = "Painel"; }
+
+<div class="admin-head">
+    <h1>Projetos</h1>
+    <a class="btn" asp-page="Edit">+ Novo projeto</a>
+</div>
+
+@if (Model.Projects.Count == 0)
+{
+    <p class="empty">Nenhum projeto cadastrado.</p>
+}
+else
+{
+    <ul class="admin-list">
+        @for (var i = 0; i < Model.Projects.Count; i++)
+        {
+            var p = Model.Projects[i];
+            <li class="@(p.IsVisible ? null : "hidden-item")">
+                <div class="info">
+                    <strong>@p.Title</strong>
+                    @if (!p.IsVisible)
+                    {
+                        <span class="tag">oculto</span>
+                    }
+                    <small>@p.Url</small>
+                </div>
+                <div class="actions">
+                    <form method="post" asp-page-handler="Move" asp-route-id="@p.Id" asp-route-direction="-1">
+                        <button class="icon" title="Subir" disabled="@(i == 0)">↑</button>
+                    </form>
+                    <form method="post" asp-page-handler="Move" asp-route-id="@p.Id" asp-route-direction="1">
+                        <button class="icon" title="Descer" disabled="@(i == Model.Projects.Count - 1)">↓</button>
+                    </form>
+                    <form method="post" asp-page-handler="Toggle" asp-route-id="@p.Id">
+                        <button class="icon" title="@(p.IsVisible ? "Ocultar" : "Mostrar")">@(p.IsVisible ? "Ocultar" : "Mostrar")</button>
+                    </form>
+                    <a class="icon" asp-page="Edit" asp-route-id="@p.Id">Editar</a>
+                    <form method="post" asp-page-handler="Delete" asp-route-id="@p.Id" class="confirm-delete">
+                        <button class="icon danger">Excluir</button>
+                    </form>
+                </div>
+            </li>
+        }
+    </ul>
+}
+
+@section Scripts {
+    <script>
+        document.querySelectorAll('.confirm-delete').forEach(f =>
+            f.addEventListener('submit', e => { if (!confirm('Excluir este projeto?')) e.preventDefault(); }));
+    </script>
+}
